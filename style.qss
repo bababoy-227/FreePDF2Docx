@@ -1,0 +1,105 @@
+/* 主窗口背景：经典浅灰 */
+QMainWindow {
+    background-color: #c0c0c0;
+}
+
+/* 侧边栏（QListWidget） */
+QListWidget {
+    background-color: #c0c0c0;
+    border: 2px groove #ffffff;
+    padding: 2px;
+}
+QListWidget::item {
+    padding: 6px;
+    margin: 1px;
+    color: #000000;
+    font-size: 12px;
+}
+QListWidget::item:selected {
+    background-color: #000080; /* 深蓝选中 */
+    color: #ffffff;
+}
+QListWidget::item:hover {
+    background-color: #808080;
+}
+QListWidget::item:focus {
+    border: none;
+    outline: none;
+}
+
+/* 按钮：Windows 98 风格 */
+QPushButton {
+    background-color: #c0c0c0;
+    color: #000000;
+    border: 2px outset #ffffff;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+QPushButton:hover {
+    background-color: #a0a0a0;
+}
+QPushButton:pressed {
+    border: 2px inset #808080;
+    background-color: #808080;
+    color: #ffffff;
+}
+QPushButton:focus {
+    outline: none;
+}
+
+/* 输入框：经典灰色边框 */
+QLineEdit {
+    border: 2px inset #808080;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 4px;
+    font-size: 12px;
+}
+QLineEdit:hover {
+    background-color: #f0f0f0;
+}
+QLineEdit:focus {
+    border: 2px solid #000080;
+    outline: none;
+}
+
+/* 进度条：怀旧蓝色填充 */
+QProgressBar {
+    border: 2px inset #808080;
+    border-radius: 2px;
+    text-align: center;
+    background-color: #c0c0c0;
+    color: #000000;
+}
+QProgressBar::chunk {
+    background-color: #000080;
+}
+
+/* 标签文字 */
+QLabel {
+    color: #000000;
+    background: transparent;
+    font-size: 12px;
+}
+
+/* Tab 样式：Windows 98 风格 */
+QTabBar::tab {
+    background-color: #c0c0c0;
+    padding: 6px 12px;
+    margin: 1px;
+    border: 2px outset #ffffff;
+    font-size: 12px;
+    color: #000000;
+}
+QTabBar::tab:selected {
+    background-color: #000080;
+    color: #ffffff;
+    border: 2px inset #808080;
+}
+QTabBar::tab:hover {
+    background-color: #808080;
+}
+QTabBar::tab:focus {
+    border: none;
+    outline: none;
+}
