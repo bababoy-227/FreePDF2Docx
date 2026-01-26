@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QFrame
 
-font_str = "Microsoft YaHei UI"
+font_str = "Arial"
 
 
 def create_info_block(svg_data: str, title: str, description: str) -> QFrame:
@@ -202,8 +202,8 @@ class PDFtoWordUI(QMainWindow):
         # 文件选择器布局
         file_layout = QHBoxLayout()
         self.file_input = QLineEdit()
-        self.file_input.setPlaceholderText("请选择 PDF 文件...")
-        file_btn = QPushButton("浏览")
+        self.file_input.setPlaceholderText("Please select your PDF file")
+        file_btn = QPushButton("Browse")
         file_btn.clicked.connect(self.select_file)
 
         file_layout.addWidget(self.file_input)
@@ -214,7 +214,7 @@ class PDFtoWordUI(QMainWindow):
         self.progress.setValue(0)
 
         # 转换按钮
-        convert_btn = QPushButton("开始转换")
+        convert_btn = QPushButton("Start Conversion")
 
         layout.addSpacing(20)
         layout.addLayout(file_layout)
