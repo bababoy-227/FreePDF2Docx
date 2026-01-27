@@ -240,7 +240,7 @@ class PDFtoWordUI(QMainWindow):
     def start_conversion(self):
         pdf_file = self.file_input.text().strip()
         if not pdf_file:
-            QMessageBox.warning(self, "提示", "请先选择 PDF 文件")
+            QMessageBox.warning(self, "Reminder", "Please select a PDF file first.")
             return
 
         docx_file = os.path.splitext(pdf_file)[0] + ".docx"
@@ -251,7 +251,7 @@ class PDFtoWordUI(QMainWindow):
         # 启动线程
         self.thread = ConvertThread(pdf_file, docx_file)
         self.thread.finished.connect(self.on_conversion_finished)
-        self.thread.error.connect(lambda msg: QMessageBox.critical(self, "错误", msg))
+        self.thread.error.connect(lambda msg: QMessageBox.critical(self, "Error", msg))
         self.thread.start()
 
     def on_conversion_finished(self, docx_file):
@@ -263,7 +263,7 @@ class PDFtoWordUI(QMainWindow):
         self.progress.setFormat("Pending File Selection...")
         self.progress.setRange(0, 100)
         self.progress.setValue(0)
-        QMessageBox.information(self, "完成", f"转换成功！文档已保存到：\n{docx_file}")
+        QMessageBox.information(self, "Completed", f"The output file has been saved at \n{docx_file}")
 
     def create_function_page(self):
         """创建功能页面"""
