@@ -1,5 +1,7 @@
 # 导入必要的 PySide6 模块
 import sys
+import threading
+import time
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
@@ -12,6 +14,37 @@ from PySide6.QtWidgets import (
     QListWidget, QStackedWidget, QListWidgetItem
 )
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QFrame
+from pdf2docx import Converter
+from PySide6.QtWidgets import QMessageBox
+from PySide6.QtCore import QThread, Signal, QTimer
+from pdf2docx import Converter
+from docx import Document
+import os
+
+from PySide6.QtCore import QThread, Signal
+from pdf2docx import Converter
+
+class ConvertThread(QThread):
+    finished = Signal(str)   # 成功时发出 docx 文件路径
+    error = Signal(str)      # 出错时发出错误信息
+
+    def __init__(self, pdf_file, docx_file):
+        super().__init__()
+        self.pdf_file = pdf_file
+        self.docx_file = docx_file
+
+    def run(self):
+        try:
+            cv = Converter(self.pdf_file)
+            cv.convert(self.docx_file)
+            cv.close()
+            self.finished.emit(self.docx_file)
+        except Exception as e:
+            self.error.emit(str(e))
+
+
+
+
 
 font_str = "Arial"
 
@@ -114,8 +147,11 @@ class PDFtoWordUI(QMainWindow):
 
         # 欢迎文字
         label = QLabel("Welcome to FreePDF2Docx")
-        label.setFont(QFont(font_str, 18, QFont.Bold))
+        label.setFont(QFont(font_str,20, QFont.Bold))
         label.setAlignment(Qt.AlignCenter)
+        label2 = QLabel("Convert a PDF file to Word. Totally Free!")
+        label2.setFont(QFont(font_str, 16))
+        label2.setAlignment(Qt.AlignCenter)
 
         # 四个方块的 SVG 简单示例（用纯代码画出来）
         privacy_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">
@@ -187,12 +223,47 @@ class PDFtoWordUI(QMainWindow):
         layout.addStretch()
         layout.addWidget(label)
         layout.addSpacing(20)
+        layout.addWidget(label2)
+        layout.addSpacing(20)
         layout.addLayout(block_layout)
         layout.addSpacing(20)
         layout.addWidget(start_btn, alignment=Qt.AlignCenter)
         layout.addStretch()
 
         return page
+
+    import os
+    import threading
+    from pdf2docx import Converter
+    from PySide6.QtWidgets import QMessageBox
+
+    def start_conversion(self):
+        pdf_file = self.file_input.text().strip()
+        if not pdf_file:
+            QMessageBox.warning(self, "提示", "请先选择 PDF 文件")
+            return
+
+        docx_file = os.path.splitext(pdf_file)[0] + ".docx"
+
+        # 设置进度条为忙碌模式
+        self.progress.setRange(0, 0)
+
+        # 启动线程
+        self.thread = ConvertThread(pdf_file, docx_file)
+        self.thread.finished.connect(self.on_conversion_finished)
+        self.thread.error.connect(lambda msg: QMessageBox.critical(self, "错误", msg))
+        self.thread.start()
+
+    def on_conversion_finished(self, docx_file):
+
+        self.progress.setTextVisible(False)
+        self.progress.setValue(0)
+
+        self.progress.setTextVisible(True)
+        self.progress.setFormat("Pending File Selection...")
+        self.progress.setRange(0, 100)
+        self.progress.setValue(0)
+        QMessageBox.information(self, "完成", f"转换成功！文档已保存到：\n{docx_file}")
 
     def create_function_page(self):
         """创建功能页面"""
@@ -211,11 +282,14 @@ class PDFtoWordUI(QMainWindow):
 
         # 进度条
         self.progress = QProgressBar()
+        self.progress.setTextVisible(True)
+        self.progress.setFormat("Pending File Selection...")
+        self.progress.setRange(0, 100)
         self.progress.setValue(0)
 
         # 转换按钮
         convert_btn = QPushButton("Start Conversion")
-
+        convert_btn.clicked.connect(self.start_conversion)
         layout.addSpacing(20)
         layout.addLayout(file_layout)
         layout.addSpacing(20)
