@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="74b7ffcb-9c0f-44a0-aa08-f1669ad0d4a9" name="更改" comment="first commit">
+    <list default="true" id="74b7ffcb-9c0f-44a0-aa08-f1669ad0d4a9" name="更改" comment="first final">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -82,7 +82,9 @@
       <workItem from="1769346181254" duration="9000" />
       <workItem from="1769346233110" duration="263000" />
       <workItem from="1769432534251" duration="581000" />
-      <workItem from="1769515586348" duration="4162000" />
+      <workItem from="1769515586348" duration="4399000" />
+      <workItem from="1770114019956" duration="6000" />
+      <workItem from="1770121556658" duration="1518000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -108,7 +110,23 @@
       <option name="project" value="LOCAL" />
       <updated>1769433083123</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="first final">
+      <option name="closed" value="true" />
+      <created>1769519775785</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1769519775785</updated>
+    </task>
+    <task id="LOCAL-00005" summary="first final">
+      <option name="closed" value="true" />
+      <created>1769519999049</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1769519999049</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -133,9 +151,10 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="first commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="first commit" />
+    <MESSAGE value="first final" />
+    <option name="LAST_COMMIT_MESSAGE" value="first final" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/FreePDF2Docx$main.coverage" NAME="main 覆盖结果" MODIFIED="1769519559077" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/FreePDF2Docx$main.coverage" NAME="main 覆盖结果" MODIFIED="1770122607876" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

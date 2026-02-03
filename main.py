@@ -211,7 +211,7 @@ class PDFtoWordUI(QMainWindow):
 
         block_layout.addWidget(create_info_block(privacy_svg, "Privacy", "Local file processing only"))
         block_layout.addWidget(create_info_block(fast_svg, "Fast", "Optimized with latest technology"))
-        block_layout.addWidget(create_info_block(secure_svg, "Secure", "Document only, no records kept"))
+        block_layout.addWidget(create_info_block(secure_svg, "Secure", "No malicious add-ons"))
         block_layout.addWidget(create_info_block(green_svg, "Green", "No pollution to system environment"))
 
         # 开始按钮
@@ -306,7 +306,28 @@ class PDFtoWordUI(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout()
 
-        label = QLabel("PDF to Word 转换器 v1.0\n\n作者: SY\n\n本程序仅供学习和演示使用。")
+
+
+        label = QLabel(
+            "## FreePDF2Docx v1.0\n"
+            "---\n"
+            "**An Open-Source PDF to Word Conversion Tool**\n\n"
+         
+            "**Project Information:**\n"
+            "* **Developer:** bababoy-227\n"
+            "* **GitHub:** [github.com/bababoy-227/FreePDF2Docx](https://github.com/bababoy-227/FreePDF2Docx)\n"
+            "* **License:** Distributed under the **GNU GPLv3 License**.\n\n"
+            "---\n"
+            "*Built with Python and a passion for open-source tools.*"
+        )
+
+        # To render the Markdown/HTML correctly
+        label.setTextFormat(Qt.MarkdownText)
+        label.setOpenExternalLinks(True)
+
+        # Reminder: To render the Markdown/HTML correctly, use:
+        # label.setTextFormat(Qt.MarkdownText)
+        # label.setOpenExternalLinks(True)
         label.setFont(QFont(font_str, 12))
         label.setAlignment(Qt.AlignCenter)
 
