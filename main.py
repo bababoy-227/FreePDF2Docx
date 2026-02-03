@@ -23,7 +23,12 @@ import os
 
 from PySide6.QtCore import QThread, Signal
 from pdf2docx import Converter
-
+import sys
+import os
+import ctypes
+from PySide6.QtWidgets import QApplication, QMainWindow, QLabel, QVBoxLayout, QWidget
+from PySide6.QtGui import QIcon
+from PySide6.QtCore import Qt
 class ConvertThread(QThread):
     finished = Signal(str)   # 成功时发出 docx 文件路径
     error = Signal(str)      # 出错时发出错误信息
@@ -104,7 +109,9 @@ class PDFtoWordUI(QMainWindow):
         self.resize(800, 500)
         # 设置窗口图标（可替换为你自己的图标路径）
         self.setWindowIcon(QIcon("icon.png"))
-
+        icon_path = os.path.join(os.path.dirname(__file__), "logo.ico")
+        if os.path.exists(icon_path):
+            self.setWindowIcon(QIcon(icon_path))
         # 主容器
         main_widget = QWidget()
         main_layout = QHBoxLayout(main_widget)
